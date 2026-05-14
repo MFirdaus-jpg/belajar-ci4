@@ -22,10 +22,10 @@
 
             <!-- Avatar Section -->
             <div class='text-center py-4 bg-light'>
-                <img src='<?= avatar_url($nama_lengkap) ?>' 
-                     alt='Avatar <?= esc($nama_lengkap) ?>' 
-                     class='rounded-circle mb-3' 
-                     style='width: 100px; height: 100px; object-fit: cover;'>
+                <img src='<?= avatar_url($nama_lengkap) ?>'
+                    alt='Avatar <?= esc($nama_lengkap) ?>'
+                    class='rounded-circle mb-3'
+                    style='width: 100px; height: 100px; object-fit: cover;'>
                 <h4 class='text-primary mb-1'><?= esc($nama_lengkap) ?></h4>
                 <p class='text-muted mb-0'>
                     <strong>Inisial:</strong> <span class='badge bg-secondary'><?= inisial_nama($nama_lengkap) ?></span>
