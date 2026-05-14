@@ -44,7 +44,8 @@
                         </a>
                     </li>
                     <li class='nav-item'>
-                        <a class='nav-link' href='<?= base_url('tentang') ?>'>
+                        <a class='nav-link <?= str_contains(current_url(), '/tentang') ?
+                                                'active' : '' ?>' href='<?= base_url('tentang') ?>'>
                             <i class='bi bi-info-circle'></i> Tentang
                         </a>
                     </li>
@@ -157,6 +158,9 @@
     <!-- Bootstrap 5 JS -->
     <script
         src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js'></script>
+
+    <!-- Page-specific Scripts -->
+    <?= $this->renderSection('scripts') ?>
 </body>
 
 </html>

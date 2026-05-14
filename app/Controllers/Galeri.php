@@ -72,7 +72,7 @@ class Galeri extends BaseController
         // Filter berdasarkan kategori jika ada parameter
         $kategori = $this->request->getGet('kategori');
         if ($kategori && in_array($kategori, ['alam', 'pantai', 'budaya'])) {
-            $data['galeri'] = array_filter($data['galeri'], function($item) use ($kategori) {
+            $data['galeri'] = array_filter($data['galeri'], function ($item) use ($kategori) {
                 return $item['kategori'] === $kategori;
             });
             $data['kategori_aktif'] = $kategori;
