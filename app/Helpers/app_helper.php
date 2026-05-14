@@ -75,3 +75,33 @@ if (!function_exists('status_badge')) {
         return "<span class='badge bg-{$warna}'>" . ucfirst($status) . "</span>";
     }
 }
+if (!function_exists('inisial_nama')) {
+    /**
+     * Mengambil inisial dari nama lengkap
+     * @param string $namaLengkap Nama lengkap
+     * @return string Inisial nama (contoh: 'Budi Santoso' menjadi 'BS')
+     */
+    function inisial_nama(string $namaLengkap): string
+    {
+        $kata = explode(' ', trim($namaLengkap));
+        $inisial = '';
+        foreach ($kata as $k) {
+            if (!empty($k)) {
+                $inisial .= strtoupper(substr($k, 0, 1));
+            }
+        }
+        return $inisial;
+    }
+}
+if (!function_exists('avatar_url')) {
+    /**
+     * Menghasilkan URL avatar dari ui-avatars.com
+     * @param string $nama Nama untuk avatar
+     * @return string URL avatar
+     */
+    function avatar_url(string $nama): string
+    {
+        $encoded = urlencode($nama);
+        return "https://ui-avatars.com/api/?name={$encoded}&size=128&background=random";
+    }
+}
