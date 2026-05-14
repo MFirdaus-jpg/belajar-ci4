@@ -9,6 +9,9 @@
         <a href='<?= base_url('buku/tambah') ?>' class='btn btn-primary'>
             <i class='bi bi-plus-circle'></i> Tambah Buku
         </a>
+        <a href='<?= base_url('buku/statistik') ?>' class='btn btn-info'>
+            <i class='bi bi-bar-chart'></i> Statistik
+        </a>
         <a href='<?= base_url('buku/ekspor') ?>' class='btn btn-success'>
             <i class='bi bi-file-earmark-spreadsheet'></i> Ekspor CSV
         </a>

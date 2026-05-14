@@ -127,10 +127,10 @@ class Buku extends BaseController
         $header = ['No', 'Kode', 'Judul', 'Penulis', 'Penerbit', 'Tahun', 'Stok', 'Kategori'];
 
         $handle = fopen('php://temp', 'w+');
-        
+
         // Add UTF-8 BOM for proper Excel compatibility
         fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
-        
+
         // Use semicolon as delimiter for regional compatibility
         fputcsv($handle, $header, ';');
 
@@ -156,6 +156,23 @@ class Buku extends BaseController
             ->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"')
             ->setHeader('Content-Length', strlen($csv))
             ->setBody($csv);
+    }
+
+    // ──────────────────────────────────────
+    // Statistik Buku
+    // ──────────────────────────────────────
+    public function statistik(): string
+    {
+        $statistik = $this->bukuModel->getStatistik();
+        $topStok = $this->bukuModel->getTopStok();
+        $stokKosong = $this->bukuModel->getStokKosong();
+
+        return view('buku/statistik', [
+            'title' => 'Statistik Buku',
+            'statistik' => $statistik,
+            'topStok' => $topStok,
+            'stokKosong' => $stokKosong,
+        ]);
     }
 
     // ──────────────────────────────────────

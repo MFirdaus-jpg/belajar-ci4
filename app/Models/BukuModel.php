@@ -83,16 +83,37 @@ class BukuModel extends Model
     public function getStatistik(): array
     {
         $db = \Config\Database::connect();
+        $total = $this->countAll();
+        $totalStok = (int) $db->table('buku')->selectSum('stok')->get()->getRow()->stok;
+
         return [
-            'total' => $this->countAll(),
-            'total_stok' => (int)
-            $db->table('buku')->selectSum('stok')->get()->getRow()->stok,
+            'total' => $total,
+            'total_stok' => $totalStok,
+            'avg_stok' => $total > 0 ? round($totalStok / $total, 2) : 0,
             'per_kategori' => $db->table('buku')
-                ->select('kategori.nama, COUNT(buku.id) AS jumlah')
+                ->select('kategori.nama, COUNT(buku.id) AS jumlah, SUM(buku.stok) AS stok_total')
                 ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
                 ->groupBy('buku.kategori_id')
                 ->orderBy('jumlah', 'DESC')
                 ->get()->getResultArray(),
         ];
+    }
+
+    public function getTopStok(int $limit = 5): array
+    {
+        return $this->select('buku.*, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->orderBy('buku.stok', 'DESC')
+            ->orderBy('buku.judul', 'ASC')
+            ->findAll($limit);
+    }
+
+    public function getStokKosong(): array
+    {
+        return $this->select('buku.*, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->where('buku.stok', 0)
+            ->orderBy('buku.judul', 'ASC')
+            ->findAll();
     }
 }
