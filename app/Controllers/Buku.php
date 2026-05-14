@@ -116,6 +116,48 @@ class Buku extends BaseController
         session()->setFlashdata('sukses', "Buku '{$buku['judul']}' berhasil dihapus.");
         return redirect()->to('/buku');
     }
+
+    // ──────────────────────────────────────
+    // EXPORT - CSV
+    // ──────────────────────────────────────
+    public function ekspor()
+    {
+        $buku = $this->bukuModel->getBukuDenganKategori();
+        $filename = 'buku-export-' . date('Y-m-d') . '.csv';
+        $header = ['No', 'Kode', 'Judul', 'Penulis', 'Penerbit', 'Tahun', 'Stok', 'Kategori'];
+
+        $handle = fopen('php://temp', 'w+');
+        
+        // Add UTF-8 BOM for proper Excel compatibility
+        fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+        
+        // Use semicolon as delimiter for regional compatibility
+        fputcsv($handle, $header, ';');
+
+        foreach ($buku as $index => $item) {
+            fputcsv($handle, [
+                $index + 1,
+                $item['kode_buku'],
+                $item['judul'],
+                $item['penulis'],
+                $item['penerbit'] ?? '',
+                $item['tahun'] ?? '',
+                $item['stok'],
+                $item['nama_kategori'] ?? '',
+            ], ';');
+        }
+
+        rewind($handle);
+        $csv = stream_get_contents($handle);
+        fclose($handle);
+
+        return $this->response
+            ->setContentType('text/csv; charset=UTF-8')
+            ->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"')
+            ->setHeader('Content-Length', strlen($csv))
+            ->setBody($csv);
+    }
+
     // ──────────────────────────────────────
     // PRIVATE HELPER - Kumpulkan data dari form
     // ──────────────────────────────────────
