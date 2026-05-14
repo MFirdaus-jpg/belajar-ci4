@@ -179,36 +179,36 @@
 </div>
 
 <script>
-function shareToSocial(platform) {
-    const profileUrl = window.location.href;
-    const message = 'Lihat profil saya: ' + profileUrl;
-    
-    let shareUrl = '';
-    switch(platform) {
-        case 'facebook':
-            shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(profileUrl);
-            break;
-        case 'twitter':
-            shareUrl = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(profileUrl) + '&text=' + encodeURIComponent(message);
-            break;
-        case 'whatsapp':
-            shareUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
-            break;
-    }
-    
-    if (shareUrl) {
-        window.open(shareUrl, '_blank');
-    }
-}
+    function shareToSocial(platform) {
+        const profileUrl = window.location.href;
+        const message = 'Lihat profil saya: ' + profileUrl;
 
-function copyProfileLink() {
-    const profileUrl = window.location.href;
-    navigator.clipboard.writeText(profileUrl).then(() => {
-        alert('Link profil telah disalin ke clipboard!');
-    }).catch(() => {
-        alert('Gagal menyalin link');
-    });
-}
+        let shareUrl = '';
+        switch (platform) {
+            case 'facebook':
+                shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(profileUrl);
+                break;
+            case 'twitter':
+                shareUrl = 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(profileUrl) + '&text=' + encodeURIComponent(message);
+                break;
+            case 'whatsapp':
+                shareUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
+                break;
+        }
+
+        if (shareUrl) {
+            window.open(shareUrl, '_blank');
+        }
+    }
+
+    function copyProfileLink() {
+        const profileUrl = window.location.href;
+        navigator.clipboard.writeText(profileUrl).then(() => {
+            alert('Link profil telah disalin ke clipboard!');
+        }).catch(() => {
+            alert('Gagal menyalin link');
+        });
+    }
 </script>
 
 <?= $this->endSection() ?>

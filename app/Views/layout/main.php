@@ -55,6 +55,13 @@
                             <i class='bi bi-person-badge'></i> Profil
                         </a>
                     </li>
+                    <li class='nav-item'>
+                        <a class='nav-link <?= str_contains(current_url(), '/galeri') ?
+                                                'active' : '' ?>'
+                            href='<?= base_url('galeri') ?>'>
+                            <i class='bi bi-images'></i> Galeri
+                        </a>
+                    </li>
                 </ul>
                 <div class='navbar-nav'>
                     <?php if (session()->get('logged_in')): ?>
