@@ -26,4 +26,29 @@ class KategoriModel extends Model
         }
         return $result;
     }
+
+    public function getAllWithBookCount(): array
+    {
+        return $this->select('kategori.*, COUNT(buku.id) AS jumlah_buku')
+            ->join('buku', 'buku.kategori_id = kategori.id', 'left')
+            ->groupBy('kategori.id')
+            ->orderBy('kategori.nama', 'ASC')
+            ->findAll();
+    }
+
+    public function isNamaTaken(string $nama, int $excludeId = 0): bool
+    {
+        $query = $this->where('LOWER(nama)', strtolower($nama));
+        if ($excludeId > 0) {
+            $query->where('id !=', $excludeId);
+        }
+        return $query->countAllResults() > 0;
+    }
+
+    public function countBooks(int $kategoriId): int
+    {
+        return $this->db->table('buku')
+            ->where('kategori_id', $kategoriId)
+            ->countAllResults();
+    }
 }
