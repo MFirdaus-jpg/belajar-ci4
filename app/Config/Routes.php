@@ -8,3 +8,5 @@ $routes->get('/', 'Beranda::index');
 $routes->get('tentang', 'Beranda::tentang');
 // Route controller Demo
 $routes->get('demo', 'Demo::index');
+// Route controller Profil
+$routes->get('profil', 'Profil::index');

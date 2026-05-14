@@ -48,6 +48,13 @@
                             <i class='bi bi-info-circle'></i> Tentang
                         </a>
                     </li>
+                    <li class='nav-item'>
+                        <a class='nav-link <?= str_contains(current_url(), '/profil') ?
+                                                'active' : '' ?>'
+                            href='<?= base_url('profil') ?>'>
+                            <i class='bi bi-person-badge'></i> Profil
+                        </a>
+                    </li>
                 </ul>
                 <div class='navbar-nav'>
                     <?php if (session()->get('logged_in')): ?>
