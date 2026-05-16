@@ -51,6 +51,10 @@ $routes->group(
             $routes->post('update/(:num)', 'Kategori::update/$1');
             $routes->get('hapus/(:num)', 'Kategori::hapus/$1');
         });
+
+        // Akun - ganti password untuk pengguna login
+        $routes->get('akun/ganti-password', 'Auth::gantiPassword');
+        $routes->post('akun/proses-ganti-password', 'Auth::prosesGantiPassword');
         // Area admin - hanya role admin
         $routes->group(
             'admin',

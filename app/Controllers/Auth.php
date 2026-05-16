@@ -75,6 +75,68 @@ class Auth extends BaseController
         session()->setFlashdata('info', "Sampai jumpa, {$nama}! Anda telah logout.");
         return redirect()->to('/login');
     }
+    /** Halaman ganti password untuk pengguna yang sudah login. */
+    public function gantiPassword(): string
+    {
+        return view('auth/ganti_password', ['title' => 'Ganti Password']);
+    }
+
+    /** Proses ganti password. */
+    public function prosesGantiPassword()
+    {
+        $rules = [
+            'password_lama' => [
+                'label' => 'Password Lama',
+                'rules' => 'required|min_length[8]',
+                'errors' => [
+                    'required' => '{field} wajib diisi.',
+                    'min_length' => '{field} minimal {param} karakter.',
+                ],
+            ],
+            'password_baru' => [
+                'label' => 'Password Baru',
+                'rules' => 'required|min_length[8]',
+                'errors' => [
+                    'required' => '{field} wajib diisi.',
+                    'min_length' => '{field} minimal {param} karakter.',
+                ],
+            ],
+            'konfirmasi' => [
+                'label' => 'Konfirmasi Password Baru',
+                'rules' => 'required|matches[password_baru]',
+                'errors' => [
+                    'required' => '{field} wajib diisi.',
+                    'matches' => '{field} tidak cocok dengan Password Baru.',
+                ],
+            ],
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()
+                ->with('errors', $this->validator->getErrors());
+        }
+
+        $userId = session()->get('user_id');
+        $user = $this->userModel->find($userId);
+        if (!$user) {
+            session()->setFlashdata('error', 'Pengguna tidak ditemukan. Silakan login ulang.');
+            return redirect()->to('/login');
+        }
+
+        $passwordLama = $this->request->getPost('password_lama');
+        if (!password_verify($passwordLama, $user['password'])) {
+            return redirect()->back()->withInput()
+                ->with('errors', ['password_lama' => 'Password lama tidak cocok.']);
+        }
+
+        $this->userModel->update($userId, [
+            'password' => password_hash($this->request->getPost('password_baru'), PASSWORD_DEFAULT),
+        ]);
+
+        session()->setFlashdata('sukses', 'Password berhasil diubah.');
+        return redirect()->to('/');
+    }
+
     /** Halaman registrasi akun baru. */
     public function register(): string
     {

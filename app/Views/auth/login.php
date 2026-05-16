@@ -36,11 +36,10 @@
                         <label class='form-label fw-bold'>Password</label>
                         <div class='input-group'>
                             <span class='input-group-text'><i class='bi bi-lock'></i></span>
-                            <input type='password' name='password' id='pwd'
+                            <input type='password' name='password' id='login_password'
                                 class='form-control' placeholder='Password' required>
                             <button type='button' class='btn btn-outline-secondary'
-                                onclick="var x=document.getElementById('pwd');
-                                    x.type=x.type==='password'?'text':'password'">
+                                onclick="togglePassword('login_password', this)">
                                 <i class='bi bi-eye'></i>
                             </button>
                         </div>

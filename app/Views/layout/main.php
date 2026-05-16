@@ -77,6 +77,10 @@
                             <i class='bi bi-person-circle'></i>
                             <?= esc(session()->get('nama')) ?>
                         </span>
+                        <a class='btn btn-outline-light btn-sm me-2'
+                            href='<?= base_url('akun/ganti-password') ?>'>
+                            <i class='bi bi-key-fill'></i> Ganti Password
+                        </a>
                         <a class='btn btn-outline-light btn-sm' href='<?=
                                                                         base_url('logout') ?>'>
                             <i class='bi bi-box-arrow-right'></i> Logout
@@ -165,6 +169,26 @@
     <!-- Bootstrap 5 JS -->
     <script
         src='https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js'></script>
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const icon = button.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) {
+                    icon.classList.remove('bi-eye');
+                    icon.classList.add('bi-eye-slash');
+                }
+            } else {
+                input.type = 'password';
+                if (icon) {
+                    icon.classList.remove('bi-eye-slash');
+                    icon.classList.add('bi-eye');
+                }
+            }
+        }
+    </script>
 
     <!-- Page-specific Scripts -->
     <?= $this->renderSection('scripts') ?>

@@ -44,14 +44,26 @@
                     <div class='row'>
                         <div class='col-md-6 mb-3'>
                             <label class='form-label fw-bold'>Password *</label>
-                            <input type='password' name='password' class='form-control'
-                                placeholder='Min. 8 karakter' required>
+                            <div class='input-group'>
+                                <input type='password' name='password' id='register_password'
+                                    class='form-control' placeholder='Min. 8 karakter' required>
+                                <button type='button' class='btn btn-outline-secondary'
+                                    onclick="togglePassword('register_password', this)">
+                                    <i class='bi bi-eye'></i>
+                                </button>
+                            </div>
                         </div>
                         <div class='col-md-6 mb-3'>
                             <label class='form-label fw-bold'>Konfirmasi Password
                                 *</label>
-                            <input type='password' name='konfirmasi' class='form-control'
-                                required>
+                            <div class='input-group'>
+                                <input type='password' name='konfirmasi' id='register_confirm'
+                                    class='form-control' required>
+                                <button type='button' class='btn btn-outline-secondary'
+                                    onclick="togglePassword('register_confirm', this)">
+                                    <i class='bi bi-eye'></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <button type='submit' class='btn btn-primary w-100'>
