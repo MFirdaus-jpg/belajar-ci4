@@ -37,34 +37,43 @@
                         </a>
                     </li>
                     <li class='nav-item'>
-                        <a class='nav-link <?= str_contains(current_url(), '/buku') ?
+                        <a class='nav-link <?= strpos(current_url(), '/buku') !== false ?
                                                 'active' : '' ?>'
                             href='<?= base_url('buku') ?>'>
                             <i class='bi bi-journals'></i> Buku
                         </a>
                     </li>
                     <li class='nav-item'>
-                        <a class='nav-link <?= str_contains(current_url(), '/kategori') ?
+                        <a class='nav-link <?= strpos(current_url(), '/kategori') !== false ?
                                                 'active' : '' ?>'
                             href='<?= base_url('kategori') ?>'>
                             <i class='bi bi-tags'></i> Kategori
                         </a>
                     </li>
                     <li class='nav-item'>
-                        <a class='nav-link <?= str_contains(current_url(), '/tentang') ?
+                        <a class='nav-link <?= strpos(current_url(), '/tentang') !== false ?
                                                 'active' : '' ?>' href='<?= base_url('tentang') ?>'>
                             <i class='bi bi-info-circle'></i> Tentang
                         </a>
                     </li>
                     <li class='nav-item'>
-                        <a class='nav-link <?= str_contains(current_url(), '/profil') ?
+                        <a class='nav-link <?= strpos(current_url(), '/profil') !== false ?
                                                 'active' : '' ?>'
                             href='<?= base_url('profil') ?>'>
                             <i class='bi bi-person-badge'></i> Profil
                         </a>
                     </li>
+                    <?php if (session()->get('role') === 'admin'): ?>
+                        <li class='nav-item'>
+                            <a class='nav-link <?= strpos(current_url(), '/admin/pengguna') !== false ?
+                                                    'active' : '' ?>'
+                                href='<?= base_url('admin/pengguna') ?>'>
+                                <i class='bi bi-people-fill'></i> Kelola Pengguna
+                            </a>
+                        </li>
+                    <?php endif; ?>
                     <li class='nav-item'>
-                        <a class='nav-link <?= str_contains(current_url(), '/galeri') ?
+                        <a class='nav-link <?= strpos(current_url(), '/galeri') !== false ?
                                                 'active' : '' ?>'
                             href='<?= base_url('galeri') ?>'>
                             <i class='bi bi-images'></i> Galeri
@@ -97,7 +106,7 @@
     </nav>
     <!-- END NAVBAR -->
     <!-- BREADCRUMB (jika tersedia) -->
-    <?php if (isset($breadcrumb)): ?>
+    <?php if (isset($breadcrumb) && is_array($breadcrumb)): ?>
         <div class='bg-white border-bottom py-2'>
             <div class='container'>
                 <nav aria-label='breadcrumb'>
@@ -105,14 +114,12 @@
                         <li class='breadcrumb-item'>
                             <a href='<?= base_url('/') ?>'>Beranda</a>
                         </li>
-                        <?php foreach ($breadcrumb as $crumb): ?>
-                            <?php if ($loop->last): ?>
-                                <li class='breadcrumb-item active'><?=
-                                                                    esc($crumb['label']) ?></li>
+                        <?php foreach ($breadcrumb as $index => $crumb): ?>
+                            <?php if ($index === array_key_last($breadcrumb)): ?>
+                                <li class='breadcrumb-item active'><?= esc($crumb['label']) ?></li>
                             <?php else: ?>
                                 <li class='breadcrumb-item'>
-                                    <a href='<?= esc($crumb['url']) ?>'><?=
-                                                                        esc($crumb['label']) ?></a>
+                                    <a href='<?= esc($crumb['url']) ?>'><?= esc($crumb['label']) ?></a>
                                 </li>
                             <?php endif; ?>
                         <?php endforeach; ?>

@@ -62,6 +62,8 @@ $routes->group(
             function ($routes) {
                 $routes->get('/', 'Admin\Dashboard::index');
                 $routes->get('pengguna', 'Admin\Pengguna::index');
+                $routes->post('pengguna/aktifkan/(:num)', 'Admin\Pengguna::toggleAktif/$1');
+                $routes->post('pengguna/ubah-role/(:num)', 'Admin\Pengguna::ubahRole/$1');
             }
         );
     }
