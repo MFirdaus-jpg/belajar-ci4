@@ -12,7 +12,7 @@ class Auth extends BaseController
         $this->userModel = new UserModel();
     }
     /** Halaman login. Jika sudah login, redirect ke beranda. */
-    public function login(): string
+    public function login()
     {
         if (session()->get('logged_in')) {
             return redirect()->to('/');
@@ -22,6 +22,12 @@ class Auth extends BaseController
     /** Proses autentikasi dari form login. */
     public function prosesLogin()
     {
+        $attempts = session()->getTempdata('login_attempts') ?? 0;
+        if ($attempts >= 5) {
+            session()->setFlashdata('error', 'Akun dikunci selama 10 menit akibat terlalu banyak percobaan login.');
+            return redirect()->to('/login');
+        }
+
         $rules = [
             'identifier' => 'required|min_length[3]',
             'password' => 'required|min_length[6]',
@@ -30,6 +36,7 @@ class Auth extends BaseController
             return redirect()->back()->withInput()
                 ->with('errors', $this->validator->getErrors());
         }
+
         $identifier = $this->request->getPost('identifier');
         $password = $this->request->getPost('password');
         $user = $this->userModel->cariUserAktif($identifier);
@@ -39,10 +46,25 @@ class Auth extends BaseController
         if (!$user || !password_verify($password, $user['password'])) {
             // Jika user tidak ada, tetap jalankan password_verify
             // untuk mencegah timing attack yang mengukur waktu respons
-            if (!$user) password_verify($password, '$2y$12$dummy_hash_untuk_timing');
+            if (!$user) {
+                password_verify($password, '$2y$12$dummy_hash_untuk_timing');
+            }
+
+            $attempts++;
+            session()->setTempdata('login_attempts', $attempts, 600);
+
+            if ($attempts >= 5) {
+                session()->setFlashdata('error', 'Akun dikunci selama 10 menit akibat terlalu banyak percobaan login.');
+                return redirect()->to('/login');
+            }
+
             session()->setFlashdata('error', $pesanError);
             return redirect()->to('/login');
         }
+
+        // Reset percobaan login setelah login berhasil.
+        session()->remove('login_attempts');
+
         // Login berhasil — simpan data ke session
         session()->set([
             'user_id' => $user['id'],
